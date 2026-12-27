@@ -58,11 +58,11 @@ window.TOWN = {
   "boss"
  ],
  "places": [
-  "the Exchange",
+  "the Tax Center",
   "Market Street",
-  "the Brokerage",
+  "the EA Office",
   "Town Hall",
-  "the Exchange",
+  "the Tax Center",
   "Market Street"
  ],
  "new_to": "taxes",
