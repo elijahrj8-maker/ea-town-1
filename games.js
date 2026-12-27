@@ -75,9 +75,9 @@ window.GAMES = (function () {
   var boss = {
     HP: 10, HEARTS: 3, RUSH_HP: 5,
     BOSSES: [                                           // poses: waiting, hit, when you miss, beaten
-      { who: "mayor", name: "Baron Bubble", idle: "cross", hit: "shock", happy: "joy", down: "sad", hello: "My market only goes up! Prove you know better.", won: "Pop! There goes the bubble.", lost: "Up, up, up! Better luck next time." },
-      { who: "red", name: "Red the Swindler", idle: "evil", hit: "scream", happy: "talk", down: "cross", hello: "Psst. Everything I sell is totally safe. Trust me.", won: "Fine! No sale today.", lost: "Thanks for the money, sucker!" },
-      { who: "teacher", name: "Professor Margin", idle: "think", hit: "shock", happy: "joy", down: "nod", hello: "Orders, accounts, rules. I know them all. Do you?", won: "Well done. Class dismissed.", lost: "See me after class." },
+      { who: "mayor", name: "Baron Loophole", idle: "cross", hit: "shock", happy: "joy", down: "sad", hello: "I never pay a penny. Prove you know the rules.", won: "Fine! I'll file my return.", lost: "Another loophole! Better luck next time." },
+      { who: "red", name: "Red the Swindler", idle: "evil", hit: "scream", happy: "talk", down: "cross", hello: "Psst. Cash doesn't count as income. Trust me.", won: "Fine! I'll report it all.", lost: "Ha! You believed me!" },
+      { who: "teacher", name: "Professor Deduction", idle: "think", hit: "shock", happy: "joy", down: "nod", hello: "Deductions, credits, limits. I know them all. Do you?", won: "Well done. Class dismissed.", lost: "See me after class." },
       { who: "principal", name: "Principal Stone", idle: "cross", hit: "stop", happy: "point", down: "nod", hello: "Nobody passes my office without knowing the rules.", won: "You may go. Nicely done.", lost: "Detention. Read the rules again." },
       { who: "grandma", name: "Granny Fineprint", idle: "talk", hit: "sad", happy: "joy", down: "sad", hello: "Did you read the small print, dear? All of it?", won: "Well, well. You did read it.", lost: "It was on page nine, dear." },
       { who: "remy", name: "Remy the Shredder", idle: "talk", hit: "sad", happy: "joy", down: "sad", hello: "Records? What records? Prove you know them.", won: "Okay, okay. I kept copies.", lost: "Shredded. Just like your score." }

@@ -49,7 +49,7 @@
   function what(d, bests) {                          // one day's work, in words
     if (d.lessons.length) return el("ul", {}, d.lessons.map(function (id) { return el("li", {}, [bests[id] >= SIE.PASS ? SIE.icon("check") : null, el("a", { href: SIE.link(id) }, LESSONS[id].title), bests[id] >= SIE.PASS ? el("span", { class: "unseen" }, " (passed)") : null]); }));
     if (d.exam) return el("p", {}, [el("a", { href: "exam.html" }, "Practice exam"), ", then read why you missed what you missed"]);
-    if (d.finra) return el("p", {}, [el("a", { href: "progress.html#ready" }, TOWN.official_test.name), ", " + TOWN.official_test.questions + " questions on " + TOWN.maker_site]);
+    if (d.finra) return el("p", {}, [el("a", { href: "progress.html#ready" }, TOWN.official_test.name.replace(/^t/, "T")), ", " + TOWN.official_test.questions + " questions on " + TOWN.maker_site]);
     if (d.light) return el("p", {}, ["A light review and the ", el("a", { href: "numbers.html" }, "numbers to know"), ". Get some sleep"]);
     return el("p", {}, [el("a", { href: "review.html?focus=weak" }, "Weak spots"), " and a ", el("a", { href: "numbers.html" }, "numbers drill")]);
   }

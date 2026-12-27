@@ -24,7 +24,7 @@
       exams: function (x) { return ["Two practice exams in a row at " + LEARN.GOAL + "% or more", !last ? "No practice exams yet" : !last.parts ? "Your older exams reused lesson questions, so take a new one" : x.have + " of " + x.need + ", and your last score was " + last.percent + "%"
         + (last.old > 8 ? ". It repeated " + last.old + " questions, so it needs " + LEARN.REPEATS + "%" : "")]; },
       parts: function (x) { return ["Every section at " + LEARN.PART + "% or more", x.percent === null ? "Counted over your last two practice exams" : x.done ? "Your lowest is " + SECTIONS[x.low].name + " at " + x.percent + "%" : SECTIONS[x.low].name + " is at " + x.percent + "%"]; },
-      finra: function (x) { return [TOWN.official_test.name + " at " + Math.round(100 * TOWN.official_test.need / TOWN.official_test.questions) + "% or more", x.right === null ? "Free on " + TOWN.maker_site + ". Count how many you get right" : "You got " + x.right + " of " + TOWN.official_test.questions + " right"]; }
+      finra: function (x) { return [TOWN.official_test.name.replace(/^t/, "T") + " at " + Math.round(100 * TOWN.official_test.need / TOWN.official_test.questions) + "% or more", x.right === null ? "Free on " + TOWN.maker_site + ". Count how many you get right" : "You got " + x.right + " of " + TOWN.official_test.questions + " right"]; }
     };
     return card("ready", "Ready for the real exam?", [
       el("ul", { class: "signs" }, r.map(function (x) {

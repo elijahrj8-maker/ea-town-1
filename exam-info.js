@@ -55,8 +55,6 @@ window.TOWN = {
  "games": [
   "sort",
   "match",
-  "mail",
-  "floor",
   "boss"
  ],
  "places": [
@@ -70,5 +68,5 @@ window.TOWN = {
  "new_to": "taxes",
  "disclaimer": "This is a personal study project. It isn't affiliated with or approved by the IRS, PSI or Roblox, and it isn't tax advice.",
  "web_folder": "ea-town-1",
- "how_video": false
+ "how_video": true
 };

@@ -75,7 +75,7 @@
   }
 
   // ---------------------------------------------------------------- every term, A to Z
-  var list = el("dl", { class: "glossary" }), none = el("p", { class: "muted", role: "status" }), find = el("input", { type: "search", id: "word", placeholder: "Try: yield, margin, call", autocomplete: "off", on: { input: paint } });
+  var list = el("dl", { class: "glossary" }), none = el("p", { class: "muted", role: "status" }), find = el("input", { type: "search", id: "word", placeholder: "Try: basis, alimony, gross", autocomplete: "off", on: { input: paint } });
   function paint() {
     var w = find.value.trim().toLowerCase(), got = every.filter(function (k) { var t = LEARN.term(k); return !w || t[0].toLowerCase().indexOf(w) >= 0 || (w.length > 2 && t[1].toLowerCase().indexOf(w) >= 0); });
     if (w) got.sort(function (a, b) { return (name(a).toLowerCase().indexOf(w) < 0) - (name(b).toLowerCase().indexOf(w) < 0); });
