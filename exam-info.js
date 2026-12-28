@@ -53,6 +53,7 @@ window.TOWN = {
  "lesson_minutes": 17,
  "exam_day_minutes": 240,
  "games": [
+  "client",
   "sort",
   "match",
   "boss"

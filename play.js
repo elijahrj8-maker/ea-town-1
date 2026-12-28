@@ -1,4 +1,4 @@
-// The games page: the menu and the eight games. The rules are in games.js and games2.js, and widgets.js draws the ones lessons use too.
+// The games page: the menu and the nine games. The rules are in games.js, games2.js and games3.js, and widgets.js draws the ones lessons use too.
 (function () {
   "use strict";
   var el = SIE.el, svg = SIE.svg, button = SIE.button, many = SIE.many, G = GAMES, W = WIDGETS, money = W.money, pose = W.pose, rnd = Math.random, root = document.getElementById("games");
@@ -37,7 +37,7 @@
   function better(top, was, words) { return top && was ? "That's a new record. The old one was " + words(was) + "." : top ? "That's your first record. Come back and beat it." : was ? "Your record is " + words(was) + "." : ""; }
 
   // ---------------------------------------------------------------- the menu
-  var NAMES = { sort: "Quick sort", match: "Term match", mail: "Red flag inbox", lab: "Chart lab", desk: "Order desk", floor: "Trading floor", math: "Quick math", boss: "Boss battles" };
+  var NAMES = { sort: "Quick sort", match: "Term match", mail: "Red flag inbox", lab: "Chart lab", desk: "Order desk", floor: "Trading floor", math: "Quick math", client: "Client desk", boss: "Boss battles" };
   function menu() {
     var st = SIE.state(), n = function (g) { return G.wins(st, g).length; }, m = record(st, "match"), inbox = record(st, "mail"), run = record(st, "math"), tips = G.earned(st, "floor"), sorted = n("sort"), all = LEARN.order().length;
     function drawing(kids) { return svg("svg", { viewBox: "0 0 240 130", "aria-hidden": "true" }, kids); }
@@ -52,8 +52,9 @@
       ["desk", "Pick the order that does what the customer wants, then watch it play out.", n("desk") ? n("desk") + " of " + G.desk.WANTS.length + " kinds of customer helped" : "Six customers", [line, SIE.actor("jax", "talk")]],
       ["floor", "Customers walk up with a goal or a problem. Pick what helps them.", tips ? G.floor.title(tips).name + ", with " + money(tips) + " in tips" : "Eight customers", [SIE.actor("grandma", "talk")]],
       ["math", "Break-evens, yields and margin, with new numbers every time.", run ? "Record: " + run + " in a row" : G.math.KINDS.length + " kinds of problem", [el("b", { class: "sum-art" }, "50 + 3 = ?"), SIE.actor("teacher", "think")]],
+      ["client", "Someone walks in with a pile of papers. Pick their forms, fill them in and catch the mistake.", n("client") ? G.client.list().filter(function (c) { return G.wins(st, "client").indexOf(c.id) >= 0; }).length + " of " + G.client.list().length + " folders finished" : many(G.client.list().length, "client") + " waiting", [el("img", { class: "form-shot", src: "art/forms/schedule-c.webp", alt: "", loading: "lazy" }), SIE.actor("jax", "talk")]],
       ["boss", "Each part of the exam has a boss. Right answers hit, and wrong ones cost you a heart.", n("boss") ? n("boss") + " of " + (SECTIONS.length + 1) + " beaten" : many(SECTIONS.length, "boss").replace("bosss", "bosses") + " and a boss rush", [SIE.actor("red", "evil"), SIE.actor("mayor", "cross")]]];
-    cards = cards.filter(function (c) { return TOWN.games.indexOf(c[0]) >= 0; });
+    cards = cards.filter(function (c) { return TOWN.games.indexOf(c[0]) >= 0; }).sort(function (a, b) { return TOWN.games.indexOf(a[0]) - TOWN.games.indexOf(b[0]); });
     var tip = G.suggest(st, SIE.bests(), Date.now());
     root.append(el("div", { class: "wrap title" }, [el("h1", {}, "Games"), el("p", {}, "Anything you miss in a game joins your daily review."),
       tip ? el("p", { class: "pick-me" }, [SIE.icon("star"), el("span", {}, ["Best for you right now: ", el("a", { href: "games.html?play=" + tip.game }, NAMES[tip.game]), ". It works on \u201c" + LESSONS[tip.id].title + "\u201d, one of your weak spots."])]) : null]),
@@ -438,6 +439,50 @@
     }
   }
 
-  var pages = { sort: sort, match: match, mail: mail, lab: lab, desk: orders, floor: floor, math: math, boss: boss }, want = SIE.param("play");
+  // ---------------------------------------------------------------- client desk: one folder at a time
+  function client() {
+    var P = G.client, desk = el("div", { class: "card play-desk" }), id = SIE.param("who");
+    frame("Client desk", desk);
+    if (P.get(id)) open(id); else lobby();
+    function lobby() {
+      var won = G.wins(SIE.state(), "client");
+      desk.replaceChildren(el("h2", {}, "Who\u2019s first?"), el("p", {}, "Pick the forms, fill one in, catch the mistake, choose the due date, then follow the money from form to form. There\u2019s no clock."),
+        el("div", { class: "client-list" }, P.list().map(function (c) {
+          var stars = [3, 2, 1].filter(function (s) { return won.indexOf(c.id + ":" + s) >= 0; })[0];
+          return el("button", { type: "button", class: "client-card", on: { click: function () { open(c.id); } } }, [el("img", { src: "art/face-" + c.who + ".webp", alt: "", width: 64, height: 64 }), el("span", {}, [el("b", {}, c.name), el("small", {}, c.kind), stars ? SIE.stars(stars) : null])]);
+        })),
+        el("div", { class: "row" }, button("Open the form book", book, "btn plain")),
+        el("p", { class: "muted" }, "The people are made up. You fill in a short practice version of each form, and you can look at the real one any time."));
+    }
+    function book() {                                // every form, with a stamp on the ones you've worked with
+      var met = P.met(SIE.state()), all = P.book(), title = el("h2", { tabindex: "-1" }, "The form book");
+      desk.replaceChildren(title, el("p", {}, "You\u2019ve worked with " + met.length + " of these " + all.length + " forms. Tap one to see who files it, when, and where it goes next."),
+        el("div", { class: "form-book" }, all.map(function (f) {
+          return el("details", { name: "form" }, [el("summary", {}, [W.formPic(f.name), met.indexOf(f.name) >= 0 ? el("span", { class: "stamp" }, "Met") : null]),
+            el("dl", {}, [["Who", f.who], ["When", f.when], ["What goes in", f.put], ["Where it goes next", f.next]].map(function (x) { return el("div", {}, [el("dt", {}, x[0]), el("dd", {}, x[1])]); })), el("button", { type: "button", class: "page-peek", on: { click: function () { W.realForm(f.name); } } }, [el("img", { src: "art/forms/" + f.pages[f.pages.length - 1] + ".webp", alt: "", loading: "lazy" }), el("span", {}, "Open the real form")])]);
+        })), el("div", { class: "row" }, button("Back to the clients", lobby)));
+      title.focus({ preventScroll: true });
+      SIE.toTop(desk);
+    }
+    function open(who) { W.client(desk, who, { end: end }); }
+    function end(g) {
+      var c = g.c, stars = P.stars(g), clean = !g.missed.length;
+      LEARN.change(function (st) {
+        LEARN.did(st, "game", Date.now());
+        Object.keys(g.keys).forEach(function (k) { G.keep(st, k, g.keys[k], Date.now()); });
+        G.win(st, "client", c.id);
+        G.win(st, "client", c.id + ":" + stars);
+      });
+      SIE.shell();
+      var next = P.next(SIE.state(), c.id);
+      SIE.result(c.who, c.happy, clean ? "A perfect folder!" : "The return is sent", [SIE.stars(stars), el("p", {}, "You got " + g.right + " of " + g.of + " choices right the first time." + (clean ? "" : " Here\u2019s what to remember:")),
+        clean ? null : el("dl", { class: "terms-list" }, g.missed.map(function (m) { return el("div", {}, [el("dt", {}, m.text), el("dd", {}, m.why)]); })),
+        el("p", {}, ["Lesson: ", el("a", { href: SIE.link(c.start) }, LESSONS[c.start].title), /[.!?]$/.test(LESSONS[c.start].title) ? " " : ". ", "Official page: ", el("a", { href: c.url }, c.form + " on irs.gov"), "."]),
+        el("div", { class: "row" }, [next ? button("Next client", function () { open(next.id); }) : button("Do this one again", function () { open(c.id); }), button("Form book", book, "btn plain"), button("All clients", lobby, "btn plain")])]).show(desk);
+      if (clean) SIE.confetti();
+    }
+  }
+
+  var pages = { client: client, sort: sort, match: match, mail: mail, lab: lab, desk: orders, floor: floor, math: math, boss: boss }, want = SIE.param("play");
   (TOWN.games.indexOf(want) >= 0 && Object.prototype.hasOwnProperty.call(pages, want || "") ? pages[want] : menu)();
 })();

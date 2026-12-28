@@ -6,7 +6,8 @@
   var GAME = { match: ["Play Term match", "Pair terms with meanings before time runs out"], floor: ["Work a shift on the Trading floor", "Eight customers, one right answer each"],
     lab: ["Try the Chart lab", "Drag prices and rates, hit the target"], boss: ["Fight a boss", "Right answers hit, wrong ones cost a heart"],
     sort: ["Play Quick sort", "Three topics, every card to the right pile"], mail: ["Clear the Red flag inbox", "Eight messages. Which ones break a rule?"],
-    desk: ["Take a turn at the Order desk", "Pick the order that does what the customer wants"], math: ["Do some Quick math", "New numbers every time, with help when you're stuck"] };
+    desk: ["Take a turn at the Order desk", "Pick the order that does what the customer wants"], math: ["Do some Quick math", "New numbers every time, with help when you're stuck"],
+      client: ["Help someone at the Client desk", "Pick the forms, fill them in and catch the mistake"] };
   var CAST = { mia: "Mia", jax: "Jax", kai: "Kai" };
   var now = Date.now(), st = SIE.state(), bests = SIE.bests(), order = LEARN.order(), exam = SIE.exam();
   var next = LEARN.next(bests), weak = LEARN.weak(st, bests, now), me = SIE.me();

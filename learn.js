@@ -1,5 +1,5 @@
 // How the site remembers answers, finds weak spots and plans reviews. Only the rules live here, no page code.
-// Tested by studio/test_learn.js. Every question has a key: "lesson:0" quiz, "lesson:x0" exam-only, "lesson:t0" key term, "lesson:f0" trading floor, "lesson:n0" number card, "lesson:s0" sorting card, "lesson:r0" inbox message.
+// Tested by studio/test_learn.js. Every question has a key: "lesson:0" quiz, "lesson:x0" exam-only, "lesson:t0" key term, "lesson:f0" trading floor, "lesson:n0" number card, "lesson:s0" sorting card, "lesson:r0" inbox message, "lesson:c0" client desk.
 window.LEARN = (function () {
   "use strict";
   var KEY = TOWN.save_name + "-learn-v1", DAY = 86400000;
@@ -22,7 +22,7 @@ window.LEARN = (function () {
 
   // ---------------------------------------------------------------- finding questions
   function split(key) {
-    var m = /^(.+):([xtfnsr]?)(\d+)$/.exec(key);
+    var m = /^(.+):([xtfnsrc]?)(\d+)$/.exec(key);
     return m && has(LESSONS, m[1]) ? { id: m[1], kind: m[2], n: Number(m[3]) } : null;
   }
   function shelf(id, kind) {
@@ -31,6 +31,7 @@ window.LEARN = (function () {
     if (kind === "f") return (window.FLOOR || {})[id] || [];
     if (kind === "n") return (window.NUMBERS || {})[id] || [];
     if (kind === "s" || kind === "r") return rounds(kind, id);
+    if (kind === "c") return ((window.CLIENTS || {}).questions || {})[id] || [];
     return kind === "t" ? L.terms : L.quiz;
   }
   function rounds(kind, id) {                        // sorting cards and inbox messages, as questions
